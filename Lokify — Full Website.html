@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lokify 🐰 Handmade with Love</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green-light:#b8f5c8;--green-mid:#6ddc8b;--green-dark:#2db865;--green-deep:#1a8c48;--cream:#f9fff5;--text:#1e3a28;--accent:#ff8fab;--accent2:#ffd166;--card-bg:rgba(255,255,255,0.88);--shadow:0 8px 32px rgba(45,184,101,0.13)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+.bg-pattern{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.clover{position:absolute;font-size:1.1rem;opacity:0.13;animation:floatClover linear infinite}
+@keyframes floatClover{0%{transform:translateY(100vh) rotate(0deg);opacity:0}10%{opacity:0.13}90%{opacity:0.13}100%{transform:translateY(-120px) rotate(360deg);opacity:0}}
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.93);backdrop-filter:blur(14px);border-bottom:2px solid var(--green-mid);display:flex;align-items:center;justify-content:space-between;padding:0.7rem 1.5rem;box-shadow:0 2px 16px rgba(45,184,101,0.1);flex-wrap:wrap;gap:0.5rem}
+.nav-logo{display:flex;align-items:center;gap:0.5rem;text-decoration:none;cursor:pointer}
+.nav-logo-text{font-family:'Baloo 2',cursive;font-weight:800;font-size:1.7rem;color:var(--green-deep)}
+.nav-links{display:flex;gap:0.8rem;list-style:none;align-items:center;flex-wrap:wrap}
+.nav-links a{text-decoration:none;font-weight:700;color:var(--green-deep);font-size:0.88rem;cursor:pointer;padding:0.3rem 0.5rem;border-radius:8px;transition:background 0.2s}
+.nav-links a:hover{background:var(--green-light)}
+.cart-btn{background:var(--green-dark);color:white!important;padding:0.4rem 1rem;border-radius:50px;display:flex;align-items:center;gap:0.4rem}
+.cart-btn:hover{background:var(--green-deep)!important}
+#cart-count{background:var(--accent);color:white;border-radius:50%;width:20px;height:20px;font-size:0.7rem;display:flex;align-items:center;justify-content:center;font-weight:800}
+.btn-primary{background:var(--green-dark);color:white;border:none;padding:0.85rem 2.2rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:background 0.2s,transform 0.15s;box-shadow:0 4px 16px rgba(45,184,101,0.3)}
+.btn-primary:hover{background:var(--green-deep);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--green-deep);border:2px solid var(--green-dark);padding:0.83rem 2.2rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:all 0.2s}
+.btn-outline:hover{background:var(--green-light)}
+.btn-sm{padding:0.5rem 1.2rem;font-size:0.85rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;border:none;transition:all 0.2s}
+.hero{position:relative;z-index:1;text-align:center;padding:5rem 2rem 3rem;background:linear-gradient(160deg,#e8fdf0 0%,#d0f7e1 40%,#b8f5c8 100%);overflow:hidden}
+.hero-badge{display:inline-block;background:var(--green-dark);color:white;font-size:0.78rem;font-weight:700;padding:0.35rem 1rem;border-radius:50px;margin-bottom:1.2rem}
+.hero h1{font-family:'Baloo 2',cursive;font-size:clamp(2.6rem,7vw,5rem);font-weight:800;color:var(--green-deep);line-height:1.08;margin-bottom:1rem}
+.hero h1 span{color:var(--green-dark)}
+.hero-sub{font-size:1.1rem;color:#2a6644;max-width:560px;margin:0 auto 2rem;line-height:1.6}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.rabbit-parade{position:relative;z-index:1;background:var(--green-mid);padding:1.2rem 0;display:flex;justify-content:center;gap:2rem;overflow:hidden;flex-wrap:wrap}
+.rabbit{display:flex;flex-direction:column;align-items:center;gap:0.2rem;animation:rabbitBounce 1.8s ease-in-out infinite}
+.rabbit:nth-child(1){animation-delay:0s}.rabbit:nth-child(2){animation-delay:0.3s}.rabbit:nth-child(3){animation-delay:0.6s}.rabbit:nth-child(4){animation-delay:0.9s}.rabbit:nth-child(5){animation-delay:1.2s}
+@keyframes rabbitBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.rabbit-svg{width:50px;height:50px}
+.rabbit-label{font-size:0.6rem;font-weight:700;color:var(--green-deep);background:rgba(255,255,255,0.6);padding:0.1rem 0.5rem;border-radius:20px}
+.first-buyer-banner{position:relative;z-index:1;background:linear-gradient(90deg,var(--accent) 0%,#ff6b9d 100%);color:white;text-align:center;padding:1rem 2rem;font-weight:700;font-size:1rem;animation:pulse 2.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.85}}
+.section{position:relative;z-index:1;padding:4rem 2rem;max-width:1200px;margin:0 auto}
+.section-title{font-family:'Baloo 2',cursive;font-size:2rem;font-weight:800;color:var(--green-deep);margin-bottom:0.4rem}
+.section-subtitle{color:#4a8c61;font-size:0.95rem;margin-bottom:2.5rem}
+.categories{display:flex;gap:0.8rem;flex-wrap:wrap;margin-bottom:2rem}
+.cat-btn{padding:0.5rem 1.3rem;border-radius:50px;border:2px solid var(--green-mid);background:white;color:var(--green-deep);font-family:'Nunito',sans-serif;font-weight:700;font-size:0.88rem;cursor:pointer;transition:all 0.18s}
+.cat-btn.active,.cat-btn:hover{background:var(--green-dark);color:white;border-color:var(--green-dark)}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.5rem}
+.product-card{background:var(--card-bg);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1.5px solid rgba(109,220,139,0.25);transition:transform 0.22s,box-shadow 0.22s;position:relative}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(45,184,101,0.2)}
+.product-img{width:100%;height:200px;background:linear-gradient(135deg,var(--green-light),var(--green-mid));display:flex;align-items:center;justify-content:center;font-size:4rem;overflow:hidden}
+.product-img img{width:100%;height:100%;object-fit:cover}
+.product-badge{position:absolute;top:12px;left:12px;background:var(--accent2);color:var(--text);font-size:0.7rem;font-weight:800;padding:0.2rem 0.7rem;border-radius:20px}
+.product-info{padding:1.1rem}
+.product-name{font-family:'Baloo 2',cursive;font-weight:700;font-size:1.05rem;margin-bottom:0.2rem}
+.product-desc{font-size:0.82rem;color:#5a7a66;margin-bottom:0.8rem;line-height:1.4}
+.product-footer{display:flex;align-items:center;justify-content:space-between}
+.product-price{font-family:'Baloo 2',cursive;font-weight:800;font-size:1.2rem;color:var(--green-deep)}
+.add-cart-btn{background:var(--green-dark);color:white;border:none;padding:0.5rem 1.1rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;font-size:0.82rem;cursor:pointer;transition:background 0.18s,transform 0.15s}
+.add-cart-btn:hover{background:var(--green-deep);transform:scale(1.05)}
+.empty-products{text-align:center;padding:4rem 2rem;color:#7aaa8c;font-size:1.05rem;grid-column:1/-1}
+.empty-products .big-icon{font-size:4rem;display:block;margin-bottom:1rem}
+.story-section{position:relative;z-index:1;background:linear-gradient(135deg,#e8fdf0,#d0f7e1);padding:4.5rem 2rem}
+.story-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+@media(max-width:700px){.story-inner{grid-template-columns:1fr;gap:2rem}}
+.story-text .tag{display:inline-block;background:var(--green-dark);color:white;font-size:0.75rem;font-weight:700;padding:0.3rem 0.9rem;border-radius:20px;margin-bottom:1rem}
+.story-text h2{font-family:'Baloo 2',cursive;font-size:2rem;font-weight:800;color:var(--green-deep);margin-bottom:1rem;line-height:1.2}
+.story-text p{color:#2a5c3a;line-height:1.75;font-size:0.97rem;margin-bottom:0.9rem}
+.story-card{background:white;border-radius:20px;padding:1.5rem;width:100%;box-shadow:var(--shadow);text-align:center;border:1.5px solid rgba(109,220,139,0.3);margin-bottom:1rem}
+.story-card .icon{font-size:2.5rem;margin-bottom:0.5rem;display:block}
+.story-card h4{font-family:'Baloo 2',cursive;color:var(--green-deep);font-size:1rem;margin-bottom:0.3rem}
+.story-card p{font-size:0.82rem;color:#5a7a66}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.4rem;margin-top:0.5rem}
+.review-card{background:var(--card-bg);border-radius:18px;padding:1.4rem;box-shadow:var(--shadow);border:1.5px solid rgba(109,220,139,0.2)}
+.review-stars{color:#ffd166;font-size:1.1rem;margin-bottom:0.5rem}
+.review-text{font-size:0.9rem;color:#3a5a46;line-height:1.5;margin-bottom:0.8rem;font-style:italic}
+.review-author{font-weight:700;font-size:0.85rem;color:var(--green-deep)}
+.review-form{background:white;border-radius:20px;padding:2rem;box-shadow:var(--shadow);border:1.5px solid rgba(109,220,139,0.25);margin-top:2rem}
+.review-form h4{font-family:'Baloo 2',cursive;color:var(--green-deep);font-size:1.2rem;margin-bottom:1.2rem}
+.star-picker{display:flex;gap:0.4rem;margin-bottom:1rem}
+.star-pick{font-size:1.8rem;cursor:pointer;transition:transform 0.15s;opacity:0.4}
+.star-pick.active,.star-pick:hover{opacity:1;transform:scale(1.2)}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-weight:700;font-size:0.88rem;color:var(--green-deep);margin-bottom:0.4rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:0.8rem 1rem;border-radius:12px;border:2px solid var(--green-light);font-family:'Nunito',sans-serif;font-size:0.92rem;color:var(--text);outline:none;transition:border-color 0.2s;background:white}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--green-dark)}
+.form-group textarea{resize:vertical;min-height:80px}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+.blog-card{background:var(--card-bg);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);border:1.5px solid rgba(109,220,139,0.2);transition:transform 0.2s}
+.blog-card:hover{transform:translateY(-5px)}
+.blog-card-header{background:linear-gradient(135deg,var(--green-light),var(--green-mid));padding:1.5rem;text-align:center;font-size:2.5rem}
+.blog-card-body{padding:1.3rem}
+.blog-date{font-size:0.75rem;color:#88a898;font-weight:700;margin-bottom:0.4rem}
+.blog-title{font-family:'Baloo 2',cursive;font-size:1.1rem;color:var(--green-deep);font-weight:700;margin-bottom:0.5rem}
+.blog-excerpt{font-size:0.85rem;color:#5a7a66;line-height:1.5}
+.payment-section{position:relative;z-index:1;background:white;padding:4rem 2rem}
+.payment-inner{max-width:700px;margin:0 auto}
+.payment-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2rem;margin-top:1.5rem}
+@media(max-width:600px){.payment-cards{grid-template-columns:1fr}}
+.payment-card{border-radius:20px;padding:1.5rem;text-align:center;box-shadow:var(--shadow);border:2px solid rgba(109,220,139,0.2)}
+.payment-card.jazz{background:linear-gradient(135deg,#fff3e0,#ffe0b2);border-color:#ff9800}
+.payment-card.easy{background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border-color:#4caf50}
+.payment-card.cod{background:linear-gradient(135deg,#e3f2fd,#bbdefb);border-color:#2196f3}
+.payment-card .pay-logo{font-size:2.5rem;margin-bottom:0.8rem;display:block}
+.payment-card h4{font-family:'Baloo 2',cursive;font-size:1.1rem;margin-bottom:0.5rem;color:var(--text)}
+.payment-card p{font-size:0.82rem;color:#666;line-height:1.5}
+.payment-number{display:inline-block;margin-top:0.8rem;background:rgba(0,0,0,0.07);padding:0.4rem 1rem;border-radius:20px;font-weight:800;font-size:0.9rem;letter-spacing:1px}
+/* CART */
+.cart-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:200;backdrop-filter:blur(3px)}
+.cart-overlay.open{display:block}
+.cart-drawer{position:fixed;top:0;right:-420px;width:min(420px,95vw);height:100vh;background:white;z-index:201;box-shadow:-8px 0 40px rgba(0,0,0,0.15);transition:right 0.3s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column}
+.cart-drawer.open{right:0}
+.cart-header{padding:1.5rem;border-bottom:2px solid var(--green-light);display:flex;align-items:center;justify-content:space-between}
+.cart-header h3{font-family:'Baloo 2',cursive;font-size:1.4rem;color:var(--green-deep)}
+.close-cart{background:var(--green-light);border:none;width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--green-deep)}
+.cart-items{flex:1;overflow-y:auto;padding:1rem}
+.cart-item{display:flex;gap:1rem;padding:0.9rem;border-radius:12px;background:var(--cream);margin-bottom:0.8rem;align-items:center;border:1px solid rgba(109,220,139,0.2)}
+.cart-item-icon{font-size:2rem;flex-shrink:0;width:46px;text-align:center}
+.cart-item-info{flex:1}
+.cart-item-name{font-weight:700;font-size:0.9rem}
+.cart-item-price{font-size:0.85rem;color:var(--green-dark);font-weight:700}
+.cart-item-remove{background:none;border:none;color:#e05c5c;font-size:1.1rem;cursor:pointer;padding:0.3rem;border-radius:6px}
+.cart-footer{padding:1.2rem 1.5rem;border-top:2px solid var(--green-light)}
+.cart-total{display:flex;justify-content:space-between;font-family:'Baloo 2',cursive;font-size:1.2rem;font-weight:700;color:var(--green-deep);margin-bottom:0.6rem}
+.checkout-btn{width:100%;background:var(--green-dark);color:white;border:none;padding:1rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;font-size:1rem;cursor:pointer;transition:background 0.2s}
+.checkout-btn:hover{background:var(--green-deep)}
+.cart-empty{text-align:center;color:#aaa;padding:3rem 1rem;font-size:0.95rem}
+.cart-empty .icon{font-size:3rem;display:block;margin-bottom:1rem}
+/* ADMIN */
+.admin-section{position:relative;z-index:1;padding:4rem 2rem;max-width:760px;margin:0 auto}
+.admin-login-card,.admin-panel-card{background:var(--card-bg);border-radius:24px;padding:2.5rem;box-shadow:var(--shadow);border:1.5px solid rgba(109,220,139,0.3)}
+.admin-panel-card{display:none}
+.admin-tabs{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2rem;border-bottom:2px solid var(--green-light);padding-bottom:1rem}
+.admin-tab{padding:0.5rem 1.2rem;border-radius:50px;border:2px solid var(--green-light);background:white;color:var(--green-deep);font-family:'Nunito',sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;transition:all 0.18s}
+.admin-tab.active{background:var(--green-dark);color:white;border-color:var(--green-dark)}
+.admin-tab-content{display:none}
+.admin-tab-content.active{display:block}
+.photo-upload-area{border:2.5px dashed var(--green-mid);border-radius:16px;padding:1.5rem;text-align:center;cursor:pointer;transition:border-color 0.2s,background 0.2s;background:var(--cream);position:relative}
+.photo-upload-area:hover{border-color:var(--green-dark);background:var(--green-light)}
+.photo-preview{width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-top:0.8rem;display:none;border:2px solid var(--green-mid)}
+.admin-item{display:flex;align-items:center;gap:1rem;padding:0.8rem;border-radius:12px;background:var(--cream);margin-bottom:0.6rem;border:1px solid rgba(109,220,139,0.2)}
+.del-btn{background:#ffe5e5;color:#e05c5c;border:none;padding:0.35rem 0.8rem;border-radius:8px;cursor:pointer;font-size:0.8rem;font-weight:700;margin-left:auto;flex-shrink:0}
+/* MODALS */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:300;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal-box{background:white;border-radius:24px;padding:2.5rem;max-width:460px;width:92%;box-shadow:0 24px 80px rgba(0,0,0,0.2);animation:popIn 0.3s cubic-bezier(0.4,0,0.2,1);max-height:90vh;overflow-y:auto}
+@keyframes popIn{from{transform:scale(0.88) translateY(20px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.modal-box .modal-icon{font-size:3.5rem;display:block;text-align:center;margin-bottom:1rem}
+.modal-box h3{font-family:'Baloo 2',cursive;font-size:1.5rem;color:var(--green-deep);margin-bottom:0.7rem;text-align:center}
+.modal-box p{color:#4a7a5a;font-size:0.92rem;line-height:1.6;margin-bottom:1rem}
+/* CHECKOUT STEPS */
+.step{display:none}
+.step.active{display:block}
+.step-indicator{display:flex;gap:0.5rem;margin-bottom:1.5rem;justify-content:center}
+.step-dot{width:10px;height:10px;border-radius:50%;background:var(--green-light)}
+.step-dot.active{background:var(--green-dark)}
+.payment-option{border:2px solid var(--green-light);border-radius:14px;padding:1rem;cursor:pointer;transition:border-color 0.2s,background 0.2s;display:flex;align-items:center;gap:0.8rem;margin-bottom:0.7rem;font-weight:700}
+.payment-option:hover,.payment-option.selected{border-color:var(--green-dark);background:var(--green-light)}
+/* CUSTOM GIFT */
+.custom-gift-section{position:relative;z-index:1;background:linear-gradient(135deg,#fff0f7,#ffe4f0);padding:4rem 2rem;text-align:center}
+.custom-gift-card{background:white;border-radius:24px;padding:2.5rem;max-width:600px;margin:0 auto;box-shadow:var(--shadow);border:2px solid rgba(255,143,171,0.3)}
+/* ADS */
+.ads-strip{position:relative;z-index:1;display:none}
+.ad-item{width:100%;cursor:pointer}
+.ad-item img{width:100%;max-height:200px;object-fit:cover;display:block}
+.ad-item-text{background:linear-gradient(90deg,var(--green-deep),var(--green-dark));color:white;text-align:center;padding:1.5rem 2rem;font-weight:700;font-size:1.1rem}
+/* WELCOME */
+.welcome-overlay{position:fixed;inset:0;background:linear-gradient(135deg,rgba(26,140,72,0.97),rgba(45,184,101,0.97));z-index:1000;display:none;align-items:center;justify-content:center}
+.welcome-box{background:white;border-radius:28px;padding:3rem 2.5rem;max-width:420px;width:92%;text-align:center;box-shadow:0 32px 80px rgba(0,0,0,0.25);animation:popIn 0.4s cubic-bezier(0.4,0,0.2,1);position:relative;overflow:hidden}
+.welcome-box::before{content:'🍀🌿🍃🌱🍀🌿🍃🌱🍀';position:absolute;top:0;left:0;right:0;background:var(--green-light);padding:0.5rem;font-size:1rem;letter-spacing:2px}
+.welcome-box h2{font-family:'Baloo 2',cursive;font-size:1.9rem;color:var(--green-deep);margin-bottom:0.4rem;margin-top:1.5rem}
+.welcome-box p{color:#5a7a66;font-size:0.95rem;margin-bottom:1.5rem;line-height:1.5}
+.welcome-input{width:100%;padding:1rem 1.3rem;border-radius:50px;border:2.5px solid var(--green-mid);font-family:'Nunito',sans-serif;font-size:1.05rem;color:var(--text);outline:none;text-align:center;transition:border-color 0.2s;margin-bottom:1rem}
+.welcome-input:focus{border-color:var(--green-dark)}
+.welcome-btn{width:100%;background:var(--green-dark);color:white;border:none;padding:1rem;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:700;font-size:1.05rem;cursor:pointer}
+.welcome-btn:hover{background:var(--green-deep)}
+.contact-strip{position:relative;z-index:1;background:var(--green-deep);color:white;text-align:center;padding:2.5rem 2rem}
+.contact-strip h3{font-family:'Baloo 2',cursive;font-size:1.6rem;margin-bottom:0.5rem}
+.contact-strip p{opacity:0.85;margin-bottom:1.2rem;font-size:0.95rem}
+.contact-num{display:inline-flex;align-items:center;gap:0.6rem;background:var(--green-mid);color:var(--green-deep);font-weight:800;font-size:1.2rem;padding:0.75rem 2rem;border-radius:50px;text-decoration:none}
+footer{position:relative;z-index:1;background:#12271a;color:#88b898;text-align:center;padding:2rem;font-size:0.88rem}
+footer strong{color:var(--green-mid)}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--green-deep);color:white;padding:0.8rem 2rem;border-radius:50px;font-weight:700;font-size:0.92rem;z-index:500;transition:transform 0.3s;box-shadow:0 8px 32px rgba(0,0,0,0.2);white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.page{display:none}
+.page.active{display:block}
+.badge-new{background:var(--accent);color:white;font-size:0.72rem;font-weight:800;padding:0.15rem 0.6rem;border-radius:20px;margin-left:0.4rem;vertical-align:middle}
+@media(max-width:600px){nav{padding:0.6rem 1rem}.nav-links{gap:0.4rem}.hero{padding:3rem 1rem 2rem}.section{padding:2.5rem 1rem}}
+</style>
+</head>
+<body>
+<div class="bg-pattern" id="bgPattern"></div>
+<div class="toast" id="toast"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" id="logoBtn">
+    <svg width="40" height="40" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#b8f5c8"/><ellipse cx="15" cy="11" rx="4" ry="8" fill="white" stroke="#2db865" stroke-width="1.5"/><ellipse cx="29" cy="11" rx="4" ry="8" fill="white" stroke="#2db865" stroke-width="1.5"/><ellipse cx="15" cy="11" rx="2" ry="5.5" fill="#ff8fab"/><ellipse cx="29" cy="11" rx="2" ry="5.5" fill="#ff8fab"/><ellipse cx="22" cy="24" rx="12" ry="11" fill="white" stroke="#2db865" stroke-width="1.5"/><circle cx="18.5" cy="22" r="1.8" fill="#1a8c48"/><circle cx="25.5" cy="22" r="1.8" fill="#1a8c48"/><circle cx="19" cy="21.5" r="0.7" fill="white"/><circle cx="26" cy="21.5" r="0.7" fill="white"/><ellipse cx="22" cy="26" rx="1.2" ry="0.9" fill="#ff8fab"/><path d="M20 27.5 Q22 29.5 24 27.5" stroke="#ccc" stroke-width="1" fill="none" stroke-linecap="round"/><circle cx="16" cy="26" r="2.5" fill="#ff8fab" opacity="0.3"/><circle cx="28" cy="26" r="2.5" fill="#ff8fab" opacity="0.3"/></svg>
+    <span class="nav-logo-text">Lokify</span>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')">🏠 Home</a></li>
+    <li><a onclick="showPage('shop')">🛍️ Shop</a></li>
+    <li><a onclick="showPage('custom')">🎁 Custom Gift</a></li>
+    <li><a onclick="showPage('about')">🐰 About</a></li>
+    <li><a onclick="showPage('blog')">📢 News</a></li>
+    <li><a onclick="showPage('admin')">🔐 Admin</a></li>
+    <li><a class="cart-btn" onclick="toggleCart()">🛒 <span id="cart-count">0</span></a></li>
+  </ul>
+</nav>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="close-cart" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div id="discountLine" style="font-size:0.82rem;color:var(--green-dark);font-weight:700;margin-bottom:0.5rem;display:none"></div>
+    <div class="cart-total"><span>Total</span><span id="cartTotal">Rs. 0</span></div>
+    <button class="checkout-btn" onclick="startCheckout()">✨ Checkout</button>
+  </div>
+</div>
+
+<!-- ===== HOME ===== -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-badge">🍀 Handmade in Pakistan with ❤️</div>
+    <h1>Welcome to <span>Lokify</span> 🐰</h1>
+    <p class="hero-sub">Unique handmade keychains, charms, bracelets, coloring books & more — crafted with love from air-dry clay and pure passion!</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('shop')">🛍️ Shop Now</button>
+      <button class="btn-outline" onclick="showPage('custom')">🎁 Custom Gift</button>
+    </div>
+  </section>
+  <div class="rabbit-parade">
+    <div class="rabbit"><svg class="rabbit-svg" viewBox="0 0 52 52"><ellipse cx="18" cy="12" rx="4.5" ry="9" fill="white" stroke="#2db865" stroke-width="1.5"/><ellipse cx="34" cy="12" rx="4.5" ry="9" fill="white" stroke="#2db865" stroke-width="1.5"/><ellipse cx="18" cy="12" rx="2.5" ry="6.5" fill="#ff8fab"/><ellipse cx="34" cy="12" rx="2.5" ry="6.5" fill="#ff8fab"/><ellipse cx="26" cy="30" rx="14" ry="12" fill="white" stroke="#2db865" stroke-width="1.5"/><circle cx="21" cy="27" r="2.2" fill="#1a8c48"/><circle cx="31" cy="27" r="2.2" fill="#1a8c48"/><ellipse cx="26" cy="32" rx="1.5" ry="1.1" fill="#ff8fab"/><path d="M23 34 Q26 37 29 34" stroke="#ddd" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg><span class="rabbit-label">😊 Happy</span></div>
+    <div class="rabbit"><svg class="rabbit-svg" viewBox="0 0 52 52"><ellipse cx="18" cy="12" rx="4.5" ry="9" fill="white" stroke="#2db865" stroke-width="1.5"/><ellipse cx="34" cy="12" rx="4.5" ry="9" fill="white" stroke="#2db865" stroke-width="1.5"/><ellipse cx="18" cy="12" rx="2.5" ry="6.5" fill="#ff8fab"/><ellipse cx="34" cy="12" rx="2.5" ry="6.5" fill="#ff8fab"/><ellipse cx="26" cy="30" rx="14" ry="12" fill="white" stroke="#2db865" stroke-width="1.5"/><circle cx="21" cy="27" r="2.2" fill="#1a8c48"/><circle cx="31" cy="27" r="2.2" fill="#1a8c48"/><ellipse cx="26" cy="32" rx="1.5" ry="1.1" fill="#ff8fab"/><path d="M23 34.5 Q26 38 29 34.5" stroke="#ddd" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><span class="rabbit-label">😉 Winking</span></div>
+    <div class="rabbit"><svg class="rabbit-svg" viewBox="0 0 52 52"><ellipse cx="18" cy="12" rx="4.5" ry="9" fill="white" stroke="#2db865" stroke-width="1.5"/><ellipse cx="34" cy="12" rx="4.5" ry="9" fill="white" stroke="#2db865" stroke-width="1.5"/><ellipse cx="18" cy="12" rx="2.5" ry="6.5" fill="#ff8fab"/><ellipse cx="34" cy="12" rx="2.5" ry="6.5" fill="#ff8fab"/><ellipse cx="26" cy="30" rx="14" ry="12" fill="white" stroke="#2db865" stroke-width="1.5"/><text x="17" y="30" font-size="8" text-anchor="middle">★</text><text x="31" y="30" font-size="8" text-anchor="middle">★</text><ellipse cx="26" cy="32" rx="1.5" ry="1.1" fill="#ff8fab"/><path d="M22 34.5 Q26 38.5 30 34.5" stroke="#ddd" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><span class="rabbit-label">🤩 Excited</span></div>
+    <div class="rabbit"><svg class="rabbit-svg" viewBox="0 0 52 52"><ellipse cx="18" cy="12" rx="4.5" ry="9" fill="white" stroke="#2db865" stroke-width="1.5"/><ellipse cx="34" cy="12" rx="4.5" ry="9" fill="white" stroke="#2db865" stroke-width="1.5"/><ellipse cx="18" cy="12" rx="2.5" ry="6.5" fill="#ff8fab"/><ellipse cx="34" cy="12" rx="2.5" ry="6.5" fill="#ff8fab"/><ellipse cx="26" cy="30" rx="14" ry="12" fill="white" stroke="#2db865" stroke-width="1.5"/><path d="M19 27 Q21 25.5 23 27" stroke="#1a8c48" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M29 27 Q31 25.5 33 27" stroke="#1a8c48" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="26" cy="32" rx="1.5" ry="1.1" fill="#ff8fab"/></svg><span class="rabbit-label">😴 Sleepy</span></div>
+    <div class="rabbit"><svg class="rabbit-svg" viewBox="0 0 52 52"><ellipse cx="18" cy="12" rx="4.5" ry="9" fill="white" stroke="#2db865" stroke-width="1.5"/><ellipse cx="34" cy="12" rx="4.5" ry="9" fill="white" stroke="#2db865" stroke-width="1.5"/><ellipse cx="18" cy="12" rx="2.5" ry="6.5" fill="#ff8fab"/><ellipse cx="34" cy="12" rx="2.5" ry="6.5" fill="#ff8fab"/><ellipse cx="26" cy="30" rx="14" ry="12" fill="white" stroke="#2db865" stroke-width="1.5"/><circle cx="21" cy="27" r="2.2" fill="#1a8c48"/><circle cx="31" cy="27" r="2.2" fill="#1a8c48"/><ellipse cx="26" cy="33" rx="1.5" ry="1.1" fill="#ff8fab"/><ellipse cx="26" cy="36.5" rx="3" ry="2.2" fill="#ff6b9d"/></svg><span class="rabbit-label">😛 Silly</span></div>
+  </div>
+  <div class="first-buyer-banner">🎉 SPECIAL OFFER: The VERY FIRST buyer gets 100% FREE — completely on the house! 🎁 Will it be you?</div>
+
+  <!-- ADS STRIP -->
+  <div class="ads-strip" id="adsStrip"></div>
+
+  <div class="section">
+    <div class="section-title">✨ Featured Products</div>
+    <div class="section-subtitle">Handpicked goodies just for you!</div>
+    <div class="product-grid" id="featuredGrid"><div class="empty-products"><span class="big-icon">🌱</span>Products coming soon!</div></div>
+    <div style="text-align:center;margin-top:2rem"><button class="btn-primary" onclick="showPage('shop')">🛍️ View All Products</button></div>
+  </div>
+
+  <div style="position:relative;z-index:1;background:linear-gradient(135deg,#e0faeb,#cdf5de);padding:3rem 2rem;text-align:center">
+    <div style="max-width:800px;margin:0 auto">
+      <div class="section-title" style="text-align:center">🎨 What We Make</div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem;margin-top:1.5rem">
+        <div style="background:white;border-radius:20px;padding:1.5rem 2rem;box-shadow:var(--shadow);min-width:130px"><div style="font-size:2.5rem">🔑</div><div style="font-weight:700;color:var(--green-deep);margin-top:0.5rem">Keychains</div></div>
+        <div style="background:white;border-radius:20px;padding:1.5rem 2rem;box-shadow:var(--shadow);min-width:130px"><div style="font-size:2.5rem">✨</div><div style="font-weight:700;color:var(--green-deep);margin-top:0.5rem">Charms</div></div>
+        <div style="background:white;border-radius:20px;padding:1.5rem 2rem;box-shadow:var(--shadow);min-width:130px"><div style="font-size:2.5rem">📿</div><div style="font-weight:700;color:var(--green-deep);margin-top:0.5rem">Bracelets</div></div>
+        <div style="background:white;border-radius:20px;padding:1.5rem 2rem;box-shadow:var(--shadow);min-width:130px"><div style="font-size:2.5rem">📚</div><div style="font-weight:700;color:var(--green-deep);margin-top:0.5rem">Coloring Books</div></div>
+        <div style="background:white;border-radius:20px;padding:1.5rem 2rem;box-shadow:var(--shadow);min-width:130px"><div style="font-size:2.5rem">🎁</div><div style="font-weight:700;color:var(--green-deep);margin-top:0.5rem">Custom Gifts</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SHOP ===== -->
+<div class="page" id="page-shop">
+  <div class="section">
+    <div class="section-title">🛍️ All Products</div>
+    <div class="section-subtitle">Every piece is handmade with love in Pakistan 🇵🇰</div>
+    <div class="categories">
+      <button class="cat-btn active" onclick="filterCat('all',this)">🌿 All</button>
+      <button class="cat-btn" onclick="filterCat('keychains',this)">🔑 Keychains</button>
+      <button class="cat-btn" onclick="filterCat('charms',this)">✨ Charms</button>
+      <button class="cat-btn" onclick="filterCat('bracelets',this)">📿 Bracelets</button>
+      <button class="cat-btn" onclick="filterCat('books',this)">📚 Coloring Books</button>
+      <button class="cat-btn" onclick="filterCat('other',this)">🎁 Other</button>
+    </div>
+    <div class="product-grid" id="shopGrid"><div class="empty-products"><span class="big-icon">🌱</span>No products yet!<br><small>The admin is busy crafting something magical 🐰✨</small></div></div>
+  </div>
+  <div style="background:linear-gradient(135deg,#e8fdf0,#d0f7e1);position:relative;z-index:1;padding:4rem 2rem">
+    <div style="max-width:1100px;margin:0 auto">
+      <div class="section-title">⭐ Customer Reviews</div>
+      <div class="section-subtitle">What people are saying!</div>
+      <div class="reviews-grid" id="reviewsGrid"></div>
+      <div class="review-form">
+        <h4>✍️ Leave a Review</h4>
+        <div class="star-picker" id="starPicker">
+          <span class="star-pick" onclick="pickStar(1)">⭐</span>
+          <span class="star-pick" onclick="pickStar(2)">⭐</span>
+          <span class="star-pick" onclick="pickStar(3)">⭐</span>
+          <span class="star-pick" onclick="pickStar(4)">⭐</span>
+          <span class="star-pick" onclick="pickStar(5)">⭐</span>
+        </div>
+        <div class="form-group"><label>Your Name</label><input type="text" id="reviewName" placeholder="e.g. Ayesha from Lahore"></div>
+        <div class="form-group"><label>Your Review</label><textarea id="reviewText" placeholder="Tell everyone what you loved..."></textarea></div>
+        <button class="btn-primary" onclick="submitReview()">💚 Submit Review</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CUSTOM GIFT ===== -->
+<div class="page" id="page-custom">
+  <div class="custom-gift-section">
+    <div style="max-width:600px;margin:0 auto 2rem">
+      <div style="font-size:3.5rem;margin-bottom:1rem">🎁</div>
+      <div class="section-title" style="text-align:center">Custom Gift Order</div>
+      <p style="color:#b05080;font-size:0.95rem;margin-bottom:0">Tell us exactly what you want and we'll handcraft it just for you! 🐰✨</p>
+    </div>
+    <div class="custom-gift-card">
+      <div class="form-group"><label>Your Name *</label><input type="text" id="cgName" placeholder="Your full name"></div>
+      <div class="form-group"><label>Your WhatsApp / Phone *</label><input type="text" id="cgPhone" placeholder="03XX-XXXXXXX"></div>
+      <div class="form-group"><label>📝 Describe Your Product *</label><textarea id="cgDesc" rows="4" placeholder="Describe what you want — color, size, design, shape, anything! The more detail, the better!"></textarea></div>
+      <div class="form-group">
+        <label>📸 Reference Image (optional)</label>
+        <div class="photo-upload-area" onclick="document.getElementById('cgPhoto').click()">
+          <input type="file" id="cgPhoto" accept="image/*" onchange="previewCgPhoto(this)" style="display:none">
+          <div id="cgUploadPlaceholder"><div style="font-size:2rem">📷</div><div style="font-weight:700;color:var(--green-deep);margin-top:0.4rem">Upload a reference photo</div><div style="font-size:0.78rem;color:#aaa">Shows us how you want it to look</div></div>
+          <img id="cgPhotoPreview" class="photo-preview" alt="Preview">
+        </div>
+      </div>
+      <div class="form-group"><label>Budget (Rs.) — optional</label><input type="number" id="cgBudget" placeholder="e.g. 500"></div>
+      <button class="btn-primary" onclick="submitCustomGift()" style="width:100%;margin-top:0.5rem">🎁 Submit Custom Gift Request</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<div class="page" id="page-about">
+  <section class="story-section">
+    <div class="story-inner">
+      <div class="story-text">
+        <span class="tag">🐰 Our Story</span>
+        <h2>From Clay & Dreams to Lokify</h2>
+        <p>It all started when a curious <strong>10-year-old</strong> discovered the magic of air-dry clay. While other kids were playing games, I was sculpting tiny worlds — shaping miniature animals, colorful charms, and little keychains that made everyone smile.</p>
+        <p>What began as a bedroom hobby quickly turned into something bigger. Friends and family couldn't stop asking "Can I have one?" — and soon the idea sparked: <em>why not share this with the whole world?</em></p>
+        <p>With nothing but passion, a pair of creative hands, and a big dream, <strong>Lokify was born</strong>. Along the way, <strong>Claude AI</strong> helped me shape ideas, plan the business, and build this very website — turning a dream into something real.</p>
+        <p>Every single item in this shop is lovingly handcrafted — no machines, no factories. Just heart, clay, and a whole lot of imagination. 🍀</p>
+      </div>
+      <div class="story-visual">
+        <div class="story-card"><span class="icon">🏠</span><h4>Made at Home</h4><p>Every product crafted right here in Pakistan with real hands & real heart</p></div>
+        <div class="story-card"><span class="icon">🌿</span><h4>Air-Dry Clay</h4><p>Started with clay, expanded to bracelets, books, charms & so much more</p></div>
+        <div class="story-card"><span class="icon">🤖</span><h4>Powered by Ideas</h4><p>Claude AI helped bring this business to life with ideas, strategy & this website!</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== BLOG ===== -->
+<div class="page" id="page-blog">
+  <div class="section">
+    <div class="section-title">📢 Announcements & News</div>
+    <div class="section-subtitle">Latest updates from Lokify!</div>
+    <div class="blog-grid" id="blogGrid"></div>
+  </div>
+</div>
+
+<!-- PAYMENT INFO -->
+<div class="payment-section">
+  <div class="payment-inner">
+    <div class="section-title">💳 Payment Methods</div>
+    <div class="section-subtitle">We accept these options in Pakistan 🇵🇰</div>
+    <div class="payment-cards">
+      <div class="payment-card cod"><span class="pay-logo">📦</span><h4>Cash on Delivery</h4><p>Pay when your package arrives at your door! Available in selected cities.</p></div>
+      <div class="payment-card jazz"><span class="pay-logo">🟠</span><h4>JazzCash</h4><p>Send payment to our JazzCash number after placing your order.</p><span class="payment-number">03XX-XXXXXXX</span></div>
+      <div class="payment-card easy"><span class="pay-logo">🟢</span><h4>Easypaisa</h4><p>Send payment to our Easypaisa account after placing your order.</p><span class="payment-number">03XX-XXXXXXX</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="contact-strip">
+  <h3>🎁 Want Something Special?</h3>
+  <p>Looking for a custom gift or bulk order? We're based in Pakistan — reach out directly!</p>
+  <a class="contact-num" href="tel:+92XXXXXXXXXX">📞 +92 XXX-XXXXXXX</a>
+</div>
+
+<!-- ===== ADMIN ===== -->
+<div class="page" id="page-admin">
+  <div class="admin-section">
+    <div class="section-title">🔐 Admin Panel</div>
+    <div class="section-subtitle">Lokify's management workspace</div>
+
+    <div class="admin-login-card" id="adminLogin">
+      <h3 style="font-family:'Baloo 2',cursive;color:var(--green-deep);margin-bottom:1rem">🔑 Admin Access</h3>
+      <p style="color:#888;font-size:0.9rem">Please go back to the home screen and enter your name (Salar or Zarbat) to access the admin panel.</p>
+      <button class="btn-primary" style="margin-top:1.5rem;width:100%" onclick="showPage('home')">🏠 Go to Home</button>
+    </div>
+
+    <div class="admin-panel-card" id="adminPanel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:0.5rem">
+        <h3 style="font-family:'Baloo 2',cursive;color:var(--green-deep);font-size:1.4rem">✨ Admin Panel</h3>
+        <button class="btn-outline" onclick="adminLogout()" style="font-size:0.82rem;padding:0.4rem 1rem">🚪 Logout</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('products',this)">📦 Products</button>
+        <button class="admin-tab" onclick="switchAdminTab('orders',this)">🛒 Orders</button>
+        <button class="admin-tab" onclick="switchAdminTab('custom-orders',this)">🎁 Custom Gifts <span class="badge-new" id="cgBadge">0</span></button>
+        <button class="admin-tab" onclick="switchAdminTab('blog',this)">📢 News</button>
+        <button class="admin-tab" onclick="switchAdminTab('ads',this)">📣 Ads</button>
+        <button class="admin-tab" onclick="switchAdminTab('festival',this)">🎉 Festival</button>
+      </div>
+
+      <!-- PRODUCTS TAB -->
+      <div class="admin-tab-content active" id="tab-products">
+        <div class="form-group"><label>Product Name *</label><input type="text" id="pName" placeholder="e.g. Rainbow Clay Keychain"></div>
+        <div class="form-group"><label>Category *</label>
+          <select id="pCat"><option value="keychains">🔑 Keychains</option><option value="charms">✨ Charms</option><option value="bracelets">📿 Bracelets</option><option value="books">📚 Coloring Books</option><option value="other">🎁 Other</option></select>
+        </div>
+        <div class="form-group"><label>Description</label><textarea id="pDesc" placeholder="Describe your handmade product..."></textarea></div>
+        <div class="form-group"><label>Price (Rs.) *</label><input type="number" id="pPrice" placeholder="e.g. 250"></div>
+        <div class="form-group"><label>Badge (optional)</label><input type="text" id="pBadge" placeholder="e.g. New! or Hot 🔥"></div>
+        <div class="form-group">
+          <label>📸 Product Photo *</label>
+          <div class="photo-upload-area" onclick="document.getElementById('pPhoto').click()">
+            <input type="file" id="pPhoto" accept="image/*" onchange="previewPhoto(this)" style="display:none">
+            <div id="uploadPlaceholder"><div style="font-size:2.5rem">📷</div><div style="font-weight:700;color:var(--green-deep);margin-top:0.5rem">Tap to upload photo</div></div>
+            <img id="photoPreview" class="photo-preview" alt="Preview">
+          </div>
+        </div>
+        <button class="btn-primary" onclick="addProduct()" style="width:100%">➕ Add Product</button>
+        <div style="margin-top:2rem">
+          <h4 style="font-family:'Baloo 2',cursive;color:var(--green-deep);margin-bottom:1rem">📦 Current Products</h4>
+          <div id="adminProductItems"></div>
+        </div>
+      </div>
+
+      <!-- ORDERS TAB -->
+      <div class="admin-tab-content" id="tab-orders">
+        <h4 style="font-family:'Baloo 2',cursive;color:var(--green-deep);margin-bottom:1rem">🛒 Customer Orders</h4>
+        <div id="adminOrders"><p style="color:#aaa;font-size:0.9rem;text-align:center;padding:2rem">No orders yet! 🌱</p></div>
+      </div>
+
+      <!-- CUSTOM GIFTS TAB -->
+      <div class="admin-tab-content" id="tab-custom-orders">
+        <h4 style="font-family:'Baloo 2',cursive;color:var(--green-deep);margin-bottom:1rem">🎁 Custom Gift Requests</h4>
+        <div id="adminCustomGifts"><p style="color:#aaa;font-size:0.9rem;text-align:center;padding:2rem">No custom gift requests yet! 🌱</p></div>
+      </div>
+
+      <!-- BLOG TAB -->
+      <div class="admin-tab-content" id="tab-blog">
+        <h4 style="font-family:'Baloo 2',cursive;color:var(--green-deep);margin-bottom:1.2rem">📢 Post Announcement</h4>
+        <div class="form-group"><label>Title *</label><input type="text" id="blogTitle" placeholder="e.g. New summer collection is here!"></div>
+        <div class="form-group"><label>Message *</label><textarea id="blogBody" placeholder="Share your news..."></textarea></div>
+        <div class="form-group"><label>Emoji Icon</label><input type="text" id="blogEmoji" placeholder="🎉" maxlength="4" style="width:80px"></div>
+        <button class="btn-primary" onclick="addBlogPost()" style="width:100%">📢 Publish</button>
+        <div style="margin-top:1.5rem" id="adminBlogList"></div>
+      </div>
+
+      <!-- ADS TAB -->
+      <div class="admin-tab-content" id="tab-ads">
+        <h4 style="font-family:'Baloo 2',cursive;color:var(--green-deep);margin-bottom:0.4rem">📣 Manage Ads</h4>
+        <p style="font-size:0.85rem;color:#888;margin-bottom:1.5rem">Ads appear at the top of the home page. You can add image ads or text banner ads.</p>
+        <div class="form-group"><label>Ad Type</label>
+          <select id="adType" onchange="toggleAdType()">
+            <option value="text">📝 Text Banner Ad</option>
+            <option value="image">🖼️ Image Ad</option>
+          </select>
+        </div>
+        <div id="adTextFields">
+          <div class="form-group"><label>Ad Text *</label><input type="text" id="adText" placeholder="e.g. 🌙 EID SPECIAL — 20% OFF all products!"></div>
+          <div class="form-group"><label>Background Color</label><input type="color" id="adColor" value="#ff8fab" style="width:80px;height:40px;border-radius:8px;border:2px solid var(--green-light);cursor:pointer"></div>
+        </div>
+        <div id="adImageFields" style="display:none">
+          <div class="form-group">
+            <label>Ad Image *</label>
+            <div class="photo-upload-area" onclick="document.getElementById('adPhoto').click()">
+              <input type="file" id="adPhoto" accept="image/*" onchange="previewAdPhoto(this)" style="display:none">
+              <div id="adUploadPlaceholder"><div style="font-size:2rem">🖼️</div><div style="font-weight:700;color:var(--green-deep);margin-top:0.4rem">Upload ad image</div></div>
+              <img id="adPhotoPreview" class="photo-preview" alt="Ad Preview">
+            </div>
+          </div>
+          <div class="form-group"><label>Click Link (optional)</label><input type="text" id="adLink" placeholder="https://..."></div>
+        </div>
+        <button class="btn-primary" onclick="addAd()" style="width:100%">📣 Publish Ad</button>
+        <div style="margin-top:1.5rem" id="adminAdList"></div>
+      </div>
+
+      <!-- FESTIVAL TAB -->
+      <div class="admin-tab-content" id="tab-festival">
+        <h4 style="font-family:'Baloo 2',cursive;color:var(--green-deep);margin-bottom:0.4rem">🎉 Festival Discount</h4>
+        <p style="font-size:0.82rem;color:#888;margin-bottom:1.2rem">Set a festival discount banner on the home page.</p>
+        <div class="form-group"><label>Festival Name *</label><input type="text" id="festivalName" placeholder="e.g. Eid Special 🌙"></div>
+        <div class="form-group"><label>Discount % *</label><input type="number" id="festivalDiscount" placeholder="e.g. 20" min="1" max="100"></div>
+        <div style="display:flex;gap:0.8rem;flex-wrap:wrap">
+          <button class="btn-primary" onclick="setFestival()" style="flex:1">🎉 Activate</button>
+          <button class="btn-outline" onclick="clearFestival()" style="flex:1">❌ Remove</button>
+        </div>
+        <div id="festivalStatus" style="margin-top:1rem;padding:0.8rem;border-radius:12px;background:var(--green-light);color:var(--green-deep);font-weight:700;font-size:0.88rem;display:none"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>🐰 Made with <strong>love & clay</strong> by <strong>Lokify</strong> · Pakistan 🇵🇰 · 2024</p>
+  <p style="margin-top:0.4rem;opacity:0.6">Every piece is unique. Every order is packed with care. 🍀</p>
+</footer>
+
+<!-- WELCOME -->
+<div class="welcome-overlay" id="welcomeOverlay">
+  <div class="welcome-box">
+    <svg width="80" height="80" viewBox="0 0 80 80" style="margin:1.5rem auto 0;display:block"><circle cx="40" cy="40" r="40" fill="#b8f5c8"/><ellipse cx="27" cy="20" rx="7" ry="14" fill="white" stroke="#2db865" stroke-width="2"/><ellipse cx="53" cy="20" rx="7" ry="14" fill="white" stroke="#2db865" stroke-width="2"/><ellipse cx="27" cy="20" rx="4" ry="10" fill="#ff8fab"/><ellipse cx="53" cy="20" rx="4" ry="10" fill="#ff8fab"/><ellipse cx="40" cy="50" rx="22" ry="20" fill="white" stroke="#2db865" stroke-width="2"/><circle cx="33" cy="46" r="3.5" fill="#1a8c48"/><circle cx="47" cy="46" r="3.5" fill="#1a8c48"/><ellipse cx="40" cy="53" rx="2.5" ry="1.8" fill="#ff8fab"/><path d="M36 57 Q40 61 44 57" stroke="#ddd" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+    <h2>Welcome to Lokify! 🍀</h2>
+    <p>Hello there! What's your name?<br><small style="color:#aaa">We'd love to know who's visiting 🐰</small></p>
+    <input class="welcome-input" type="text" id="visitorName" placeholder="Type your name here..." maxlength="30" onkeydown="if(event.key==='Enter') submitName()">
+    <button class="welcome-btn" onclick="submitName()">✨ Enter Lokify!</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box">
+    <div id="checkoutStepIndicator" class="step-indicator">
+      <div class="step-dot active" id="dot1"></div>
+      <div class="step-dot" id="dot2"></div>
+      <div class="step-dot" id="dot3"></div>
+    </div>
+    <!-- STEP 1: Delivery Info -->
+    <div class="step active" id="co-step1">
+      <span class="modal-icon">📦</span>
+      <h3>Delivery Details</h3>
+      <p>Where should we deliver your order?</p>
+      <div class="form-group"><label>Full Name *</label><input type="text" id="coName" placeholder="Your full name"></div>
+      <div class="form-group"><label>Country *</label>
+        <select id="coCountry">
+          <option value="">Select country</option>
+          <option value="Pakistan">🇵🇰 Pakistan</option>
+          <option value="UK">🇬🇧 United Kingdom</option>
+          <option value="UAE">🇦🇪 UAE</option>
+          <option value="USA">🇺🇸 USA</option>
+          <option value="Other">🌍 Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>City *</label><input type="text" id="coCity" placeholder="e.g. Lahore, Karachi, Islamabad..."></div>
+      <div class="form-group"><label>Full Address *</label><textarea id="coAddress" rows="2" placeholder="Street, area, landmark..."></textarea></div>
+      <div class="form-group"><label>Phone / WhatsApp *</label><input type="text" id="coPhone" placeholder="03XX-XXXXXXX"></div>
+      <button class="btn-primary" onclick="coStep(2)" style="width:100%">Next: Choose Payment →</button>
+    </div>
+    <!-- STEP 2: Payment -->
+    <div class="step" id="co-step2">
+      <span class="modal-icon">💳</span>
+      <h3>Payment Method</h3>
+      <p>How would you like to pay?</p>
+      <div class="payment-option" onclick="selectPayment('Cash on Delivery',this)">📦 Cash on Delivery<span style="margin-left:auto;font-size:0.78rem;color:var(--green-dark)">Pay on arrival</span></div>
+      <div class="payment-option" onclick="selectPayment('JazzCash',this)">🟠 JazzCash<span style="margin-left:auto;font-size:0.78rem;color:var(--green-dark)">03XX-XXXXXXX</span></div>
+      <div class="payment-option" onclick="selectPayment('Easypaisa',this)">🟢 Easypaisa<span style="margin-left:auto;font-size:0.78rem;color:var(--green-dark)">03XX-XXXXXXX</span></div>
+      <div style="display:flex;gap:0.8rem;margin-top:1rem">
+        <button class="btn-outline" onclick="coStep(1)" style="flex:1">← Back</button>
+        <button class="btn-primary" onclick="coStep(3)" style="flex:1">Next: Review →</button>
+      </div>
+    </div>
+    <!-- STEP 3: Confirm -->
+    <div class="step" id="co-step3">
+      <span class="modal-icon">✅</span>
+      <h3>Order Summary</h3>
+      <div id="coSummary" style="background:var(--cream);border-radius:14px;padding:1rem;margin-bottom:1rem;font-size:0.88rem;text-align:left;line-height:1.8"></div>
+      <div style="display:flex;gap:0.8rem">
+        <button class="btn-outline" onclick="coStep(2)" style="flex:1">← Back</button>
+        <button class="btn-primary" onclick="placeOrder()" style="flex:1">🎉 Place Order!</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FIRST BUYER MODAL -->
+<div class="modal-overlay" id="firstBuyerModal">
+  <div class="modal-box">
+    <span class="modal-icon">🎉</span>
+    <h3>YOU'RE THE FIRST BUYER!</h3>
+    <p>Congratulations! You are the very first person to place an order on Lokify! You get <strong>100% OFF</strong> — your item is completely FREE! 🎁</p>
+    <button class="btn-primary" onclick="closeModal('firstBuyerModal')" style="width:100%">🐰 Yay! Thank You!</button>
+  </div>
+</div>
+
+<script>
+// ====== STATE ======
+let products = JSON.parse(localStorage.getItem('lk_products')||'[]');
+let cart = JSON.parse(localStorage.getItem('lk_cart')||'[]');
+let reviews = JSON.parse(localStorage.getItem('lk_reviews')||'[]');
+let blogPosts = JSON.parse(localStorage.getItem('lk_blog')||'[]');
+let orders = JSON.parse(localStorage.getItem('lk_orders')||'[]');
+let customGifts = JSON.parse(localStorage.getItem('lk_custom')||'[]');
+let ads = JSON.parse(localStorage.getItem('lk_ads')||'[]');
+let firstBuyerGone = JSON.parse(localStorage.getItem('lk_firstbuyer')||'false');
+let currentFilter='all', currentPhotoData=null, cgPhotoData=null, adPhotoData=null;
+let selectedStars=0, appliedDiscount=0, selectedPayment='';
+let coData={};
+const ADMIN_NAMES=['salar','zarbat'];
+
+// ====== BG ======
+(function(){const bg=document.getElementById('bgPattern');['☘️','🌿','🍃','🌱'].forEach(c=>{for(let j=0;j<3;j++){const el=document.createElement('div');el.className='clover';el.textContent=c;el.style.left=Math.random()*100+'vw';el.style.animationDuration=(14+Math.random()*18)+'s';el.style.animationDelay=(Math.random()*22)+'s';bg.appendChild(el);}});})();
+
+// ====== WELCOME ======
+function submitName(){
+  const name=document.getElementById('visitorName').value.trim();
+  if(!name){showToast('🐰 Please enter your name!');return;}
+  const isAdmin=ADMIN_NAMES.includes(name.toLowerCase());
+  const ov=document.getElementById('welcomeOverlay');
+  ov.style.transition='opacity 0.4s';ov.style.opacity='0';
+  setTimeout(()=>{
+    ov.style.display='none';
+    if(isAdmin){
+      showPage('admin');
+      document.getElementById('adminLogin').style.display='none';
+      document.getElementById('adminPanel').style.display='block';
+      renderAdminAll();
+      showToast('👋 Welcome back, '+name+'! 🔑');
+    } else {showToast('🌿 Welcome, '+name+'! Enjoy Lokify 🐰');}
+  },400);
+}
+
+// ====== PAGES ======
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(name==='shop'){renderShopGrid();renderReviews();}
+  if(name==='home'){renderFeaturedGrid();renderAds();}
+  if(name==='blog')renderBlog();
+}
+
+// ====== CART ======
+function toggleCart(){
+  document.getElementById('cartOverlay').classList.toggle('open');
+  document.getElementById('cartDrawer').classList.toggle('open');
+  renderCart();
+}
+function renderCart(){
+  const el=document.getElementById('cartItems'),footer=document.getElementById('cartFooter');
+  if(!cart.length){el.innerHTML='<div class="cart-empty"><span class="icon">🛒</span>Your cart is empty!<br><small>Add some handmade goodies 🐰</small></div>';footer.style.display='none';return;}
+  let subtotal=cart.reduce((s,i)=>s+i.price,0);
+  let disc=appliedDiscount>0?Math.round(subtotal*appliedDiscount/100):0;
+  el.innerHTML=cart.map((item,idx)=>{
+    const img=item.photo?`<img src="${item.photo}" style="width:46px;height:46px;object-fit:cover;border-radius:10px;flex-shrink:0">`:`<div class="cart-item-icon">🎁</div>`;
+    return `<div class="cart-item">${img}<div class="cart-item-info"><div class="cart-item-name">${item.name}</div><div class="cart-item-price">Rs. ${item.price}</div></div><button class="cart-item-remove" onclick="removeFromCart(${idx})">🗑️</button></div>`;
+  }).join('');
+  footer.style.display='block';
+  const dl=document.getElementById('discountLine');
+  if(disc>0){dl.style.display='block';dl.textContent='🏷️ Discount: -Rs. '+disc;}else{dl.style.display='none';}
+  document.getElementById('cartTotal').textContent='Rs. '+(subtotal-disc);
+  updateCartCount();
+}
+function updateCartCount(){document.getElementById('cart-count').textContent=cart.length;}
+function removeFromCart(idx){cart.splice(idx,1);localStorage.setItem('lk_cart',JSON.stringify(cart));renderCart();}
+function addToCart(id){
+  const p=products.find(p=>p.id===id);if(!p)return;
+  cart.push({...p});localStorage.setItem('lk_cart',JSON.stringify(cart));
+  updateCartCount();showToast('🐰 Added: '+p.name+'!');
+}
+
+// ====== CHECKOUT ======
+let coStep_current=1;
+function startCheckout(){
+  if(!cart.length){showToast('🛒 Cart is empty!');return;}
+  coStep_current=1;
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('co-step1').classList.add('active');
+  updateDots(1);
+  openModal('checkoutModal');
+}
+function updateDots(n){
+  for(let i=1;i<=3;i++){const d=document.getElementById('dot'+i);if(d)d.classList.toggle('active',i<=n);}
+}
+function coStep(n){
+  if(n===2){
+    const nm=document.getElementById('coName').value.trim();
+    const co=document.getElementById('coCountry').value;
+    const ci=document.getElementById('coCity').value.trim();
+    const ad=document.getElementById('coAddress').value.trim();
+    const ph=document.getElementById('coPhone').value.trim();
+    if(!nm||!co||!ci||!ad||!ph){showToast('⚠️ Please fill all delivery fields!');return;}
+    coData={name:nm,country:co,city:ci,address:ad,phone:ph};
+  }
+  if(n===3){
+    if(!selectedPayment){showToast('⚠️ Please select a payment method!');return;}
+    coData.payment=selectedPayment;
+    let subtotal=cart.reduce((s,i)=>s+i.price,0);
+    let disc=appliedDiscount>0?Math.round(subtotal*appliedDiscount/100):0;
+    document.getElementById('coSummary').innerHTML=`
+      <b>👤 Name:</b> ${coData.name}<br>
+      <b>📍 Address:</b> ${coData.city}, ${coData.country}<br>
+      <b>🏠 Full Address:</b> ${coData.address}<br>
+      <b>📞 Phone:</b> ${coData.phone}<br>
+      <b>💳 Payment:</b> ${coData.payment}<br>
+      <hr style="border:1px solid var(--green-light);margin:0.5rem 0">
+      <b>🛒 Items:</b> ${cart.map(i=>i.name).join(', ')}<br>
+      ${disc>0?`<b>🏷️ Discount:</b> -Rs. ${disc}<br>`:''}
+      <b>💰 Total:</b> Rs. ${subtotal-disc}
+    `;
+  }
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('co-step'+n).classList.add('active');
+  updateDots(n);
+  coStep_current=n;
+}
+function selectPayment(method,el){
+  selectedPayment=method;
+  document.querySelectorAll('.payment-option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function placeOrder(){
+  const subtotal=cart.reduce((s,i)=>s+i.price,0);
+  const disc=appliedDiscount>0?Math.round(subtotal*appliedDiscount/100):0;
+  const order={
+    id:Date.now().toString(),
+    date:new Date().toLocaleDateString('en-PK'),
+    ...coData,
+    items:cart.map(i=>({name:i.name,price:i.price})),
+    total:subtotal-disc,
+    discount:disc,
+    status:'Pending'
+  };
+  orders.unshift(order);
+  localStorage.setItem('lk_orders',JSON.stringify(orders));
+  const isFirst=!firstBuyerGone;
+  if(isFirst){firstBuyerGone=true;localStorage.setItem('lk_firstbuyer','true');}
+  cart=[];localStorage.setItem('lk_cart',JSON.stringify(cart));
+  updateCartCount();
+  closeModal('checkoutModal');
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartDrawer').classList.remove('open');
+  if(isFirst)openModal('firstBuyerModal');
+  else showToast('🎉 Order placed! Thank you!');
+  selectedPayment='';
+}
+
+// ====== PRODUCTS ======
+function renderProductCard(p){
+  const img=p.photo?`<div class="product-img" style="padding:0"><img src="${p.photo}" alt="${p.name}"></div>`:`<div class="product-img">🎁</div>`;
+  return `<div class="product-card">${p.badge?`<div class="product-badge">${p.badge}</div>`:''
+  }${img}<div class="product-info"><div class="product-name">${p.name}</div><div class="product-desc">${p.desc||'Handmade with love 🐰'}</div><div class="product-footer"><div class="product-price">Rs. ${p.price}</div><button class="add-cart-btn" onclick="addToCart('${p.id}')">+ Cart</button></div></div></div>`;
+}
+function renderShopGrid(){
+  const grid=document.getElementById('shopGrid');
+  const f=currentFilter==='all'?products:products.filter(p=>p.cat===currentFilter);
+  grid.innerHTML=f.length?f.map(renderProductCard).join(''):'<div class="empty-products"><span class="big-icon">🌱</span>No products here yet!<br><small>Check back soon 🐰✨</small></div>';
+}
+function renderFeaturedGrid(){
+  const grid=document.getElementById('featuredGrid');
+  const f=products.slice(-4);
+  grid.innerHTML=f.length?f.map(renderProductCard).join(''):'<div class="empty-products"><span class="big-icon">🌱</span>Products coming soon!</div>';
+}
+function filterCat(cat,btn){
+  currentFilter=cat;
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');renderShopGrid();
+}
+function previewPhoto(input){
+  const file=input.files[0];if(!file)return;
+  const r=new FileReader();r.onload=e=>{
+    currentPhotoData=e.target.result;
+    const p=document.getElementById('photoPreview');p.src=currentPhotoData;p.style.display='block';
+    document.getElementById('uploadPlaceholder').style.display='none';
+  };r.readAsDataURL(file);
+}
+function addProduct(){
+  const name=document.getElementById('pName').value.trim();
+  const cat=document.getElementById('pCat').value;
+  const desc=document.getElementById('pDesc').value.trim();
+  const price=parseInt(document.getElementById('pPrice').value);
+  const badge=document.getElementById('pBadge').value.trim();
+  if(!name||!price){showToast('⚠️ Fill in name and price!');return;}
+  if(!currentPhotoData){showToast('📸 Please upload a photo!');return;}
+  products.push({id:Date.now().toString(),name,cat,desc,price,badge,photo:currentPhotoData});
+  localStorage.setItem('lk_products',JSON.stringify(products));
+  document.getElementById('pName').value='';document.getElementById('pDesc').value='';
+  document.getElementById('pPrice').value='';document.getElementById('pBadge').value='';
+  document.getElementById('pPhoto').value='';
+  document.getElementById('photoPreview').style.display='none';
+  document.getElementById('uploadPlaceholder').style.display='block';
+  currentPhotoData=null;
+  showToast('✅ Product added: '+name);
+  renderAdminProductList();renderFeaturedGrid();
+}
+function renderAdminProductList(){
+  const el=document.getElementById('adminProductItems');
+  if(!products.length){el.innerHTML='<p style="color:#aaa;font-size:0.85rem">No products added yet.</p>';return;}
+  el.innerHTML=products.map(p=>`<div class="admin-item">${p.photo?`<img src="${p.photo}" style="width:46px;height:46px;object-fit:cover;border-radius:10px;flex-shrink:0">`:'<span style="font-size:1.5rem">🎁</span>'}<div><div style="font-weight:700;font-size:0.88rem">${p.name}</div><div style="font-size:0.78rem;color:#888">Rs. ${p.price} · ${p.cat}</div></div><button class="del-btn" onclick="deleteProduct('${p.id}')">🗑️</button></div>`).join('');
+}
+function deleteProduct(id){
+  products=products.filter(p=>p.id!==id);localStorage.setItem('lk_products',JSON.stringify(products));
+  renderAdminProductList();renderFeaturedGrid();showToast('🗑️ Product removed!');
+}
+
+// ====== ORDERS ADMIN ======
+function renderAdminOrders(){
+  const el=document.getElementById('adminOrders');
+  if(!orders.length){el.innerHTML='<p style="color:#aaa;font-size:0.9rem;text-align:center;padding:2rem">No orders yet! 🌱</p>';return;}
+  el.innerHTML=orders.map((o,i)=>`
+    <div class="admin-item" style="flex-direction:column;align-items:flex-start;gap:0.4rem">
+      <div style="display:flex;justify-content:space-between;width:100%;align-items:center">
+        <div style="font-weight:800;color:var(--green-deep)">#${o.id.slice(-5)} — ${o.name}</div>
+        <div style="display:flex;gap:0.5rem;align-items:center">
+          <select onchange="updateOrderStatus(${i},this.value)" style="font-size:0.78rem;padding:0.3rem 0.6rem;border-radius:8px;border:2px solid var(--green-light);font-family:'Nunito',sans-serif;font-weight:700;color:var(--green-deep)">
+            <option ${o.status==='Pending'?'selected':''}>Pending</option>
+            <option ${o.status==='Processing'?'selected':''}>Processing</option>
+            <option ${o.status==='Shipped'?'selected':''}>Shipped</option>
+            <option ${o.status==='Delivered'?'selected':''}>Delivered</option>
+          </select>
+          <button class="del-btn" onclick="deleteOrder(${i})">🗑️</button>
+        </div>
+      </div>
+      <div style="font-size:0.82rem;color:#555">📍 ${o.city}, ${o.country} | 📞 ${o.phone}</div>
+      <div style="font-size:0.82rem;color:#555">🏠 ${o.address}</div>
+      <div style="font-size:0.82rem;color:#555">💳 ${o.payment} | 💰 Rs. ${o.total} | 📅 ${o.date}</div>
+      <div style="font-size:0.82rem;color:#555">🛒 ${o.items.map(i=>i.name).join(', ')}</div>
+    </div>
+  `).join('');
+}
+function updateOrderStatus(i,status){orders[i].status=status;localStorage.setItem('lk_orders',JSON.stringify(orders));showToast('✅ Status updated!');}
+function deleteOrder(i){orders.splice(i,1);localStorage.setItem('lk_orders',JSON.stringify(orders));renderAdminOrders();showToast('🗑️ Order removed!');}
+
+// ====== CUSTOM GIFTS ======
+function previewCgPhoto(input){
+  const file=input.files[0];if(!file)return;
+  const r=new FileReader();r.onload=e=>{
+    cgPhotoData=e.target.result;
+    const p=document.getElementById('cgPhotoPreview');p.src=cgPhotoData;p.style.display='block';
+    document.getElementById('cgUploadPlaceholder').style.display='none';
+  };r.readAsDataURL(file);
+}
+function submitCustomGift(){
+  const name=document.getElementById('cgName').value.trim();
+  const phone=document.getElementById('cgPhone').value.trim();
+  const desc=document.getElementById('cgDesc').value.trim();
+  const budget=document.getElementById('cgBudget').value.trim();
+  if(!name||!phone||!desc){showToast('⚠️ Please fill in name, phone & description!');return;}
+  customGifts.unshift({id:Date.now().toString(),name,phone,desc,budget,photo:cgPhotoData,date:new Date().toLocaleDateString('en-PK'),status:'New'});
+  localStorage.setItem('lk_custom',JSON.stringify(customGifts));
+  document.getElementById('cgName').value='';document.getElementById('cgPhone').value='';
+  document.getElementById('cgDesc').value='';document.getElementById('cgBudget').value='';
+  document.getElementById('cgPhoto').value='';
+  document.getElementById('cgPhotoPreview').style.display='none';
+  document.getElementById('cgUploadPlaceholder').style.display='block';
+  cgPhotoData=null;
+  showToast('🎁 Custom gift request sent! We\'ll contact you soon 🐰');
+  updateCgBadge();
+}
+function renderAdminCustomGifts(){
+  const el=document.getElementById('adminCustomGifts');
+  if(!customGifts.length){el.innerHTML='<p style="color:#aaa;font-size:0.9rem;text-align:center;padding:2rem">No custom gift requests yet! 🌱</p>';return;}
+  el.innerHTML=customGifts.map((g,i)=>`
+    <div class="admin-item" style="flex-direction:column;align-items:flex-start;gap:0.5rem">
+      <div style="display:flex;justify-content:space-between;width:100%;align-items:center">
+        <div style="font-weight:800;color:var(--green-deep)">🎁 ${g.name}</div>
+        <button class="del-btn" onclick="deleteCg(${i})">🗑️</button>
+      </div>
+      <div style="font-size:0.82rem;color:#555">📞 ${g.phone} | 💰 Budget: ${g.budget?'Rs. '+g.budget:'Not specified'} | 📅 ${g.date}</div>
+      <div style="font-size:0.85rem;color:#333;background:var(--cream);padding:0.6rem;border-radius:10px;width:100%">📝 ${g.desc}</div>
+      ${g.photo?`<img src="${g.photo}" style="width:100%;max-height:180px;object-fit:cover;border-radius:12px;border:2px solid var(--green-light)">`:''}
+    </div>
+  `).join('');
+}
+function deleteCg(i){customGifts.splice(i,1);localStorage.setItem('lk_custom',JSON.stringify(customGifts));renderAdminCustomGifts();updateCgBadge();showToast('🗑️ Removed!');}
+function updateCgBadge(){const b=document.getElementById('cgBadge');if(b)b.textContent=customGifts.length;}
+
+// ====== BLOG ======
+function renderBlog(){
+  const grid=document.getElementById('blogGrid');
+  if(!blogPosts.length){grid.innerHTML='<div style="text-align:center;color:#aaa;padding:4rem 2rem;grid-column:1/-1"><span style="font-size:3rem;display:block;margin-bottom:1rem">📭</span>No announcements yet!</div>';return;}
+  grid.innerHTML=blogPosts.map(b=>`<div class="blog-card"><div class="blog-card-header">${b.emoji||'📢'}</div><div class="blog-card-body"><div class="blog-date">${b.date}</div><div class="blog-title">${b.title}</div><p class="blog-excerpt">${b.body}</p></div></div>`).join('');
+}
+function addBlogPost(){
+  const title=document.getElementById('blogTitle').value.trim();
+  const body=document.getElementById('blogBody').value.trim();
+  const emoji=document.getElementById('blogEmoji').value.trim()||'📢';
+  if(!title||!body){showToast('⚠️ Fill in title and message!');return;}
+  blogPosts.unshift({title,body,emoji,date:new Date().toLocaleDateString('en-PK')});
+  localStorage.setItem('lk_blog',JSON.stringify(blogPosts));
+  document.getElementById('blogTitle').value='';document.getElementById('blogBody').value='';document.getElementById('blogEmoji').value='';
+  renderAdminBlogList();showToast('📢 Post published!');
+}
+function renderAdminBlogList(){
+  const el=document.getElementById('adminBlogList');
+  if(!blogPosts.length){el.innerHTML='<p style="color:#aaa;font-size:0.85rem">No posts yet.</p>';return;}
+  el.innerHTML=blogPosts.map((b,i)=>`<div class="admin-item"><span style="font-size:1.5rem">${b.emoji}</span><div><div style="font-weight:700;font-size:0.88rem">${b.title}</div><div style="font-size:0.78rem;color:#888">${b.date}</div></div><button class="del-btn" onclick="deleteBlog(${i})">🗑️</button></div>`).join('');
+}
+function deleteBlog(i){blogPosts.splice(i,1);localStorage.setItem('lk_blog',JSON.stringify(blogPosts));renderAdminBlogList();showToast('🗑️ Post removed!');}
+
+// ====== ADS ======
+function toggleAdType(){
+  const t=document.getElementById('adType').value;
+  document.getElementById('adTextFields').style.display=t==='text'?'block':'none';
+  document.getElementById('adImageFields').style.display=t==='image'?'block':'none';
+}
+function previewAdPhoto(input){
+  const file=input.files[0];if(!file)return;
+  const r=new FileReader();r.onload=e=>{
+    adPhotoData=e.target.result;
+    const p=document.getElementById('adPhotoPreview');p.src=adPhotoData;p.style.display='block';
+    document.getElementById('adUploadPlaceholder').style.display='none';
+  };r.readAsDataURL(file);
+}
+function addAd(){
+  const type=document.getElementById('adType').value;
+  if(type==='text'){
+    const text=document.getElementById('adText').value.trim();
+    const color=document.getElementById('adColor').value;
+    if(!text){showToast('⚠️ Enter ad text!');return;}
+    ads.unshift({id:Date.now().toString(),type:'text',text,color});
+  } else {
+    if(!adPhotoData){showToast('🖼️ Please upload an image!');return;}
+    const link=document.getElementById('adLink').value.trim();
+    ads.unshift({id:Date.now().toString(),type:'image',photo:adPhotoData,link});
+    document.getElementById('adPhoto').value='';
+    document.getElementById('adPhotoPreview').style.display='none';
+    document.getElementById('adUploadPlaceholder').style.display='block';
+    adPhotoData=null;
+  }
+  document.getElementById('adText').value='';
+  localStorage.setItem('lk_ads',JSON.stringify(ads));
+  renderAdminAdList();renderAds();showToast('📣 Ad published!');
+}
+function renderAdminAdList(){
+  const el=document.getElementById('adminAdList');
+  if(!ads.length){el.innerHTML='<p style="color:#aaa;font-size:0.85rem">No ads yet.</p>';return;}
+  el.innerHTML=ads.map((a,i)=>`<div class="admin-item">
+    ${a.type==='image'?`<img src="${a.photo}" style="width:60px;height:40px;object-fit:cover;border-radius:8px;flex-shrink:0">`:
+    `<div style="width:60px;height:40px;border-radius:8px;background:${a.color};flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:700;color:white;text-align:center;padding:2px">AD</div>`}
+    <div><div style="font-weight:700;font-size:0.85rem">${a.type==='text'?a.text:'Image Ad'}</div><div style="font-size:0.75rem;color:#888">${a.type}</div></div>
+    <button class="del-btn" onclick="deleteAd('${a.id}')">🗑️</button>
+  </div>`).join('');
+}
+function deleteAd(id){ads=ads.filter(a=>a.id!==id);localStorage.setItem('lk_ads',JSON.stringify(ads));renderAdminAdList();renderAds();showToast('🗑️ Ad removed!');}
+function renderAds(){
+  const strip=document.getElementById('adsStrip');
+  if(!ads.length){strip.style.display='none';return;}
+  strip.style.display='block';
+  strip.innerHTML=ads.map(a=>{
+    if(a.type==='image'){
+      return `<div class="ad-item" onclick="${a.link?`window.open('${a.link}','_blank')`:''}"><img src="${a.photo}" alt="Ad"></div>`;
+    } else {
+      return `<div class="ad-item"><div class="ad-item-text" style="background:${a.color}">${a.text}</div></div>`;
+    }
+  }).join('');
+}
+
+// ====== FESTIVAL ======
+function setFestival(){
+  const name=document.getElementById('festivalName').value.trim();
+  const disc=parseInt(document.getElementById('festivalDiscount').value);
+  if(!name||!disc){showToast('⚠️ Enter festival name and discount!');return;}
+  const festival={name,discount:disc};
+  localStorage.setItem('lk_festival',JSON.stringify(festival));
+  showFestivalBanner(festival);appliedDiscount=disc;
+  const status=document.getElementById('festivalStatus');
+  status.style.display='block';status.textContent='✅ Active: '+name+' — '+disc+'% OFF!';
+  showToast('🎉 Festival discount is LIVE!');
+}
+function clearFestival(){
+  localStorage.removeItem('lk_festival');appliedDiscount=0;
+  document.getElementById('festivalStatus').style.display='none';
+  document.getElementById('festivalName').value='';document.getElementById('festivalDiscount').value='';
+  showToast('❌ Festival discount removed!');
+}
+function showFestivalBanner(festival){
+  if(!festival)return;
+  appliedDiscount=festival.discount;
+}
+function loadFestival(){
+  const saved=localStorage.getItem('lk_festival');
+  if(saved){try{showFestivalBanner(JSON.parse(saved));}catch(e){}}
+}
+
+// ====== REVIEWS ======
+function pickStar(n){
+  selectedStars=n;
+  document.querySelectorAll('.star-pick').forEach((s,i)=>s.classList.toggle('active',i<n));
+}
+function submitReview(){
+  const name=document.getElementById('reviewName').value.trim();
+  const text=document.getElementById('reviewText').value.trim();
+  if(!name||!text){showToast('⚠️ Fill in name and review!');return;}
+  if(!selectedStars){showToast('⭐ Pick a star rating!');return;}
+  reviews.unshift({name,text,stars:selectedStars,date:new Date().toLocaleDateString('en-PK')});
+  localStorage.setItem('lk_reviews',JSON.stringify(reviews));
+  document.getElementById('reviewName').value='';document.getElementById('reviewText').value='';
+  selectedStars=0;document.querySelectorAll('.star-pick').forEach(s=>s.classList.remove('active'));
+  renderReviews();showToast('💚 Review posted!');
+}
+function renderReviews(){
+  const grid=document.getElementById('reviewsGrid');
+  if(!reviews.length){grid.innerHTML='<p style="color:#aaa;text-align:center;grid-column:1/-1;padding:2rem">No reviews yet — be the first! 🐰</p>';return;}
+  grid.innerHTML=reviews.map(r=>`<div class="review-card"><div class="review-stars">${'⭐'.repeat(r.stars)}</div><p class="review-text">"${r.text}"</p><div class="review-author">— ${r.name} <span style="font-weight:400;color:#aaa;font-size:0.78rem">${r.date||''}</span></div></div>`).join('');
+}
+
+// ====== ADMIN TABS ======
+function switchAdminTab(name,btn){
+  document.querySelectorAll('.admin-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.admin-tab-content').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+name).classList.add('active');
+}
+function renderAdminAll(){
+  renderAdminProductList();renderAdminOrders();renderAdminCustomGifts();
+  renderAdminBlogList();renderAdminAdList();updateCgBadge();
+  loadFestival();
+  const saved=localStorage.getItem('lk_festival');
+  if(saved){try{const f=JSON.parse(saved);document.getElementById('festivalStatus').style.display='block';document.getElementById('festivalStatus').textContent='✅ Active: '+f.name+' — '+f.discount+'% OFF!';document.getElementById('festivalName').value=f.name;document.getElementById('festivalDiscount').value=f.discount;}catch(e){}}
+}
+function adminLogout(){
+  document.getElementById('adminLogin').style.display='block';
+  document.getElementById('adminPanel').style.display='none';
+}
+
+// ====== MODALS ======
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+
+// ====== TOAST ======
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ====== INIT ======
+updateCartCount();renderFeaturedGrid();renderReviews();loadFestival();renderAds();updateCgBadge();
+
+window.addEventListener('load',function(){
+  const ov=document.getElementById('welcomeOverlay');
+  ov.style.display='flex';ov.style.opacity='1';
+  document.getElementById('visitorName').value='';
+  setTimeout(()=>document.getElementById('visitorName').focus(),300);
+});
+
+// Secret: tap logo 5 times for admin
+let logoTaps=0,logoTimer;
+document.getElementById('logoBtn').addEventListener('click',function(){
+  logoTaps++;clearTimeout(logoTimer);
+  logoTimer=setTimeout(()=>logoTaps=0,2000);
+  if(logoTaps>=5){
+    logoTaps=0;showPage('admin');
+    document.getElementById('adminLogin').style.display='none';
+    document.getElementById('adminPanel').style.display='block';
+    renderAdminAll();showToast('🔑 Admin panel opened!');
+  }
+});
+</script>
+</body>
+</html>
